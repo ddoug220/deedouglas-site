@@ -12,14 +12,15 @@ const date = post.data.date.toLocaleDateString('en-CA', { year: 'numeric', month
 ---
 <Base title={`${post.data.title} | Dee Douglas`} description={post.data.description}>
   <article class="article">
-    <a class="mono" href="/musings/" style="font-size: 14px; color: var(--dim);">← all musings</a>
+    <a class="back" href="/musings/">← All writing</a>
     <h1>{post.data.title}</h1>
-    <p class="mono" style="font-size: 14px; color: var(--dim); margin: 0 0 40px;">{date} · {post.data.tag}</p>
+    <p class="post-meta" style="margin: 0 0 48px;">{date} · {post.data.tag}</p>
     <div class="prose"><Content /></div>
-    <div class="card" style="margin-top: 64px;">
-      <p class="kind">hire me</p>
+    <aside class="post-cta">
+      <p class="label">Work with me</p>
       <h3>Running a business on your own?</h3>
-      <p>I build the tools and AI that give you your time back. <a href="/#hire" style="color: var(--accent)">Book a free call →</a></p>
-    </div>
+      <p>I build the tools and AI workflows that give you your time back.</p>
+      <a class="btn btn-primary" href="/#hire">Book a free 30-min call</a>
+    </aside>
   </article>
 </Base>

@@ -29,25 +29,52 @@ const home = Astro.url.pathname === '/' ? '' : '/';
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a href="/">{site.handle}</a>
-        <nav aria-label="Main">
-          <a href={`${home}#services`}>/services</a>
-          <a href={`${home}#work`}>/work</a>
-          <a href="/musings/">/musings</a>
-          <a href={`${home}#about`}>/about</a>
-          <a class="nav-cta" href={`${home}#hire`}>book_call()</a>
+        <a class="logo" href="/" aria-label="Dee Douglas, home">dee douglas<span class="accent">.</span></a>
+        <nav aria-label="Main" class="nav">
+          <a href={`${home}#services`}>Services</a>
+          <a href={`${home}#work`}>Work</a>
+          <a href="/musings/">Writing</a>
+          <a href={`${home}#about`}>About</a>
         </nav>
+        <a class="btn btn-primary btn-sm" href={`${home}#hire`}>Book a call</a>
+        <details class="menu">
+          <summary aria-label="Open menu"><span></span><span></span></summary>
+          <div class="menu-panel">
+            <a href={`${home}#services`}>Services</a>
+            <a href={`${home}#work`}>Work</a>
+            <a href="/musings/">Writing</a>
+            <a href={`${home}#about`}>About</a>
+            <a href={`${home}#hire`}>Contact</a>
+          </div>
+        </details>
       </div>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
-    <footer class="site-footer section">
-      <div class="wrap">
-        <span>© {new Date().getFullYear()} dee douglas · {site.location.toLowerCase()}</span>
-        <span>built by hand, with a little help from AI</span>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="logo" href="/">dee douglas<span class="accent">.</span></a>
+          <p>Custom tools, AI workflows and plain-spoken writing for solo businesses. Based in {site.location}, working everywhere.</p>
+        </div>
+        <nav aria-label="Footer" class="footer-links">
+          <a href={`${home}#services`}>Services</a>
+          <a href={`${home}#work`}>Work</a>
+          <a href="/musings/">Writing</a>
+          <a href={`${home}#hire`}>Contact</a>
+        </nav>
+        <div class="footer-links">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.linkedin}>LinkedIn</a>
+        </div>
+      </div>
+      <div class="wrap footer-base">
+        <span>© {new Date().getFullYear()} Dee Douglas</span>
+        <span>Built by hand, with a little help from AI.</span>
       </div>
     </footer>
   </body>
