@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('musings', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Musings | Dee Douglas" description="Essays on tech, work and the people in it.">
+  <section class="wrap" style="padding-top: 80px; padding-bottom: 96px;">
+    <p class="label">~/musings</p>
+    <h1 style="font-size: clamp(42px, 6vw, 72px); line-height: 1.02; margin-bottom: 40px;">Thinking out loud about tech, work and the people in it.</h1>
+    {posts.length === 0 && <p class="mono" style="color: var(--dim)">posts coming soon.</p>}
+    {posts.map((p) => (
+      <a class="post-row" href={`/musings/${p.id}/`}>
+        <span class="t">{p.data.title}</span>
+        <span class="m">{fmt(p.data.date)} · {p.data.tag}</span>
+      </a>
+    ))}
+  </section>
+</Base>

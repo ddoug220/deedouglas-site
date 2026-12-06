@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site, featured, earlier, services, steps } from '../data/site';
+
+const posts = (await getCollection('musings', ({ data }) => !data.draft))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+const bookHref = site.bookingUrl || '#hire';
+const formAction = site.formAction || undefined;
+---
+<Base>
+  <section class="wrap hero" id="top">
+    <p class="mono accent" style="margin: 0 0 28px; font-size: 14px;">● available for new projects · {site.location}</p>
+    <h1>Do more with one. I build the tools and AI that let a solo business run like a <span class="accent">team of five.</span></h1>
+    <div class="hero-row">
+      <p>I'm Dee Douglas, a developer and writer with 12+ years of shipping software. Custom tools and AI workflows that save you time and protect your margins.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={bookHref}>Book a free call</a>
+        <a class="btn" href="#work">See my work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="label">01 / services</p>
+          <h2>More profit per hour you work.</h2>
+        </div>
+        <div class="cards">
+          {services.map((s) => (
+            <div class="card">
+              <p class="kind">{s.kind}</p>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <ol class="steps">
+        {steps.map((s, i) => <li><span class="accent">{i + 1}.</span> {s}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="label">02 / work</p>
+      <h2>Things I've shipped</h2>
+      <div class="projects">
+        {featured.map((p) => {
+          const Tag = p.url ? 'a' : 'div';
+          return (
+            <Tag class="project" href={p.url || undefined}>
+              <div class="project-top">
+                <span class="status" style={`color: var(${p.status === 'live' ? '--accent' : '--warn'})`}>● {p.status}</span>
+                <h3>{p.name}</h3>
+              </div>
+              <p>{p.line}</p>
+            </Tag>
+          );
+        })}
+      </div>
+      <div class="earlier">
+        <span>earlier:</span>
+        {earlier.map((e) => (
+          <>
+            {e.url ? <a href={e.url}>{e.name}</a> : <span style="color: var(--text)">{e.name}</span>}
+            <span>{e.line}</span>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="wrap">
+      <p class="label">03 / musings</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 32px;">
+        <h2>I also write</h2>
+        <a class="mono" href="/musings/" style="font-size: 14px;">all posts →</a>
+      </div>
+      {posts.length === 0 && <p class="mono" style="color: var(--dim)">posts coming soon.</p>}
+      {posts.map((p) => (
+        <a class="post-row" href={`/musings/${p.id}/`}>
+          <span class="t">{p.data.title}</span>
+          <span class="m">{p.data.tag} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="photo">
+        <!-- Drop a square photo at public/dee.jpg and swap this span for: <img src="/dee.jpg" alt="Dee Douglas" /> -->
+        <span>[your photo]</span>
+      </div>
+      <div class="text">
+        <p class="label">04 / about</p>
+        <p class="lead">I've spent 12+ years building software people use every day, from mobile apps in the app stores to the systems behind them. I've led dev teams and written the rules for how they use AI. Now I bring that to people running a business on their own.</p>
+        <p>I came to code sideways: journalism at SAIT and political science at Mount Royal, then web development at George Brown. I care as much about the words on a page as the code under it.</p>
+        <p>I build for my own life too. Permission Slip lets two parents in two homes sign the same form. Unlocked came from helping my daughter with math.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hire">
+    <div class="wrap hire">
+      <div>
+        <h2>Where is your business leaking <span class="accent">time?</span></h2>
+        <p style="margin: 0 0 24px; color: var(--muted); font-size: 18px;">Book a free 30-minute call, or send a note. I reply within two business days.</p>
+        <div class="links">
+          <a href={`mailto:${site.email}`}>→ {site.email}</a>
+          <a href={site.linkedin}>→ linkedin</a>
+          <a href={site.resume}>→ resume.pdf</a>
+        </div>
+      </div>
+      <form class="form" id="contact" action={formAction} method="post" data-email={site.email}>
+        <label>name<input type="text" name="name" autocomplete="name" required /></label>
+        <label>email<input type="email" name="email" autocomplete="email" required /></label>
+        <label>what you need
+          <select name="need">
+            <option>A custom tool</option>
+            <option>AI help</option>
+            <option>Website or app</option>
+            <option>Writing</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>your business<input type="text" name="business" /></label>
+        <label class="full">tell me about it<textarea name="message" rows="4" required></textarea></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-primary" type="submit">Send it</button>
+      </form>
+    </div>
+  </section>
+  <script>
+    // With no form endpoint set, open the visitor's email app with the message filled in.
+    const form = document.getElementById('contact') as HTMLFormElement | null;
+    if (form && !form.getAttribute('action')) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = new FormData(form);
+        const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nNeed: ${d.get('need')}\nBusiness: ${d.get('business')}\n\n${d.get('message')}`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('New project: ' + d.get('need'))}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  </script>
+</Base>

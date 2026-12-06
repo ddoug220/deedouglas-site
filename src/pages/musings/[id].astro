@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('musings', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={`${post.data.title} | Dee Douglas`} description={post.data.description}>
+  <article class="article">
+    <a class="mono" href="/musings/" style="font-size: 14px; color: var(--dim);">← all musings</a>
+    <h1>{post.data.title}</h1>
+    <p class="mono" style="font-size: 14px; color: var(--dim); margin: 0 0 40px;">{date} · {post.data.tag}</p>
+    <div class="prose"><Content /></div>
+    <div class="card" style="margin-top: 64px;">
+      <p class="kind">hire me</p>
+      <h3>Running a business on your own?</h3>
+      <p>I build the tools and AI that give you your time back. <a href="/#hire" style="color: var(--accent)">Book a free call →</a></p>
+    </div>
+  </article>
+</Base>
