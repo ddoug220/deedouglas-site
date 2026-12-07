@@ -42,11 +42,17 @@ Your post here.
 With `formAction` empty in `src/data/site.ts`, the form opens the visitor's email app with the message filled in.
 To receive messages directly, create a free form endpoint (Formspree, Web3Forms or Basin) and paste its URL into `formAction`.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Framework preset: **Astro**. Build command: `npm run build`. Output directory: `dist`.
-4. After the first deploy, open the project → Custom domains → add `deedouglas.com` and `www.deedouglas.com`.
+The site deploys as a Cloudflare Worker that serves the built `dist/` folder (see `wrangler.jsonc`).
+
+In Cloudflare: Workers & Pages → Create → Import a repository → `deedouglas-site`, then:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Every push to `main` redeploys. Custom domains live on the Worker under Settings → Domains & Routes.
+
+To deploy from your own machine instead: `npm run deploy` (asks you to log in to Cloudflare the first time).
 
 Old blog URLs (`/musings/<slug>/`) are kept, so existing links keep working.
