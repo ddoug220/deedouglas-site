@@ -23,14 +23,14 @@ export const featured: Project[] = [
   {
     name: 'Permission Slip',
     status: 'live',
-    line: "Both parents sign the same school form from their own house, so nothing dies at the bottom of a backpack.",
+    line: "Both parents e-sign their kid's forms, from their own devices. No more permission slips gathering mold at the bottom of the backpack.",
     url: '', // TODO: link
     shot: '', // TODO: screenshot at public/work/permission-slip.png
   },
   {
     name: 'Unlocked',
     status: 'live',
-    line: 'A math tool I built for my daughter, because the worksheet way of explaining it was not landing.',
+    line: "A math tool I built for my kid because sometimes even I couldn't complete the worksheet she brought home.",
     url: '', // TODO: link
     shot: '', // TODO: screenshot at public/work/unlocked.png
   },
