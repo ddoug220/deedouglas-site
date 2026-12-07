@@ -15,7 +15,7 @@ npm run build    # static site in dist/
 | What | File |
 | --- | --- |
 | Email, LinkedIn, form endpoint, booking link | `src/data/site.ts` |
-| Projects, services, "how it works" steps | `src/data/site.ts` |
+| Projects and services (add `shot` paths for screenshots) | `src/data/site.ts` |
 | Home page sections | `src/pages/index.astro` |
 | Colors, fonts, spacing | `src/styles/global.css` (CSS variables at the top) |
 | Blog posts | `src/content/musings/*.md` |

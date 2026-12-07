@@ -3,7 +3,7 @@ title: "Matt Foley Has an App Idea and, Baby, it’s Bad"
 date: 2023-02-13
 tag: humor
 featured: true
-description: "A public service announcement for the Idea Man who wants an app built for half the profits."
+description: "Your app idea sucks. Badly."
 ---
 
 Do you remember those public service announcements that would pop up in the middle of a Friends episode? Matthew Perry, straddling a chair in a tastefully edgy loft, would implore children to stay in school and far away from black tar heroin and prostitutes with open sores on their face.

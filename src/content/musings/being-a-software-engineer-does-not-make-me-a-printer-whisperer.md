@@ -3,7 +3,7 @@ title: "Being a Software Engineer Does Not Make Me a Printer Whisperer"
 date: 2023-02-25
 tag: personal
 featured: true
-description: "A Christmas printer, a frozen smile, and the gulf between IT and software engineering."
+description: "It’s like asking a roofer why he can’t do siding."
 ---
 
 Over Christmas 2019, I began to consider something was deeply wrong with the way my brain was working. I was dating a woman; we’d been together about six months and that December marked our first Christmas together. When one dates a new partner, they try to present the pristine sides of their personality while hiding the ugly, brutish elements beneath a tarp only to unveil it with a magician’s flourish when their partner is too deep in the relationship to run.

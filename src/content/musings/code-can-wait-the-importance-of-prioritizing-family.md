@@ -3,7 +3,7 @@ title: "Code Can Wait: The Importance of Prioritizing Family"
 date: 2023-02-22
 tag: work & life
 featured: true
-description: "What I told a room of new computer science grads about keeping sane: your job is not your life."
+description: "Your job ain’t your life. Your life is your life."
 ---
 
 Last year, I gave a talk of sorts to recent computer science graduates, hoping I could impart some of the wisdom I’ve gleaned working in the tech industry. I was worried I would be forced to give the talk via Zoom from the Calgary Remand Centre’s multimedia room, as a menopausal troll with a bowl cut filmed me trying to teach my daughter how to park and forwarded the footage to the police.

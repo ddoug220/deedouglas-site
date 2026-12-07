@@ -15,56 +15,54 @@ export type Project = {
   name: string;
   status: 'live' | 'in progress';
   line: string;
-  art: 'slip' | 'unlocked' | 'sideline';
   url?: string;
+  shot?: string;
 };
 
 export const featured: Project[] = [
   {
     name: 'Permission Slip',
-    art: 'slip',
     status: 'live',
-    line: 'Two parents, two homes, one form. Both parents sign school and activity forms online.',
-    url: '', // TODO: link on deedouglas.com
+    line: "Both parents sign the same school form from their own house, so nothing dies at the bottom of a backpack.",
+    url: '', // TODO: link
+    shot: '', // TODO: screenshot at public/work/permission-slip.png
   },
   {
     name: 'Unlocked',
-    art: 'unlocked',
     status: 'live',
-    line: 'A learning tool I built to help my daughter understand math, one idea at a time.',
-    url: '', // TODO: link on deedouglas.com
+    line: 'A math tool I built for my daughter, because the worksheet way of explaining it was not landing.',
+    url: '', // TODO: link
+    shot: '', // TODO: screenshot at public/work/unlocked.png
   },
   {
     name: 'Sideline',
-    art: 'sideline',
     status: 'in progress',
-    line: 'A football coaching game where you call the plays and live with the results.',
+    line: 'A football coaching game. You call the plays and live with the results. Still in the oven.',
+    shot: '',
   },
 ];
 
 export const earlier = [
   { name: 'LatePass', line: 'Attendance tracking for daycares and schools.', url: 'https://role-call-ae34c.web.app' },
-  { name: 'Spot Bruh', line: 'A social app for finding a workout partner.' },
-  { name: 'Chore Roulette', line: "Spin the wheel, get tonight's chores." },
+  { name: 'Spot Bruh', line: 'Find somebody to lift with.' },
+  { name: 'Chore Roulette', line: "The wheel picks tonight's chore. Nobody argues with the wheel." },
 ];
 
 export const services = [
-  { title: 'Custom tools', body: 'Booking, intake forms, client portals, quoting, e-signatures. Built for how you actually work, not how a SaaS company guessed you work.' },
-  { title: 'AI scaffolding', body: 'Assistants that draft emails, sort inquiries, summarize calls and prep proposals, with guardrails so nothing embarrassing goes out.' },
-  { title: 'Automation & cleanup', body: 'Connect the apps you already pay for, or replace three subscriptions with one tool you own.' },
-  { title: 'Copy & content', body: 'Website and sales copy, newsletters and how-to guides for your customers, written in your voice.' },
-];
-
-export const steps = [
-  { title: 'Free 30-minute call', body: 'We find where your time and money leak.' },
-  { title: 'Fixed-price plan', body: 'A clear scope and one price. No surprise hourly bills.' },
-  { title: 'Build and hand-off', body: 'You get the tool, a short guide and 30 days of support.' },
-];
-
-// Real numbers only. Edit freely.
-export const stats = [
-  { value: '12+', label: 'years shipping production software' },
-  { value: '6', label: 'of my own products built' },
-  { value: '58%', label: 'faster page loads on a rebuild I led' },
-  { value: '60%', label: 'fewer bugs reaching customers on my team' },
+  {
+    title: 'Tools built around how you already work',
+    body: 'Say you retype every new client into your calendar, then again into your invoicing app. I can make that one form that does both.',
+  },
+  {
+    title: 'AI that drafts, you decide',
+    body: 'An assistant that writes the first pass of your replies and proposals in your voice. You still hit send. I set the rules so it never promises a client something you would not.',
+  },
+  {
+    title: 'Fewer subscriptions',
+    body: 'If you pay for five apps that each do a fifth of the job, I will either get them talking to each other or replace them with one thing you own outright.',
+  },
+  {
+    title: 'Writing',
+    body: 'I studied journalism before I learned to code. I will write your website or your how-to guides so they sound like you on a good day.',
+  },
 ];

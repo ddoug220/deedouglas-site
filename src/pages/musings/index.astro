@@ -8,8 +8,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month:
 ---
 <Base title="Musings | Dee Douglas" description="Essays on tech, work and the people in it.">
   <section class="wrap" style="padding-top: 96px; padding-bottom: 128px;">
-    <p class="label">Writing</p>
-    <h1 style="font-size: clamp(42px, 6vw, 72px); line-height: 1.02; margin-bottom: 48px;">Thinking out loud about tech, work and the people in it.</h1>
+    <h1 style="font-size: clamp(42px, 6vw, 72px); line-height: 1; margin-bottom: 48px;">Musings</h1>
     {posts.length === 0 && <p style="color: var(--dim)">Posts coming soon.</p>}
     {posts.map((p) => (
       <a class="post-row" href={`/musings/${p.id}/`}>

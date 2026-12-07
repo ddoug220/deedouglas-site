@@ -3,7 +3,7 @@ title: "You're Not an Imposter: Breaking the Mental Barrier in Programming"
 date: 2023-08-31
 tag: careers
 featured: true
-description: "Imposter syndrome is the voice that says you're a fraud. Here's how to stop listening to it."
+description: "You’re not an imposter; you’re just in progress."
 ---
 
 ![A person at a laptop](https://cdn-images-1.medium.com/max/800/0*nJH3pIEUzzKJDtw6)

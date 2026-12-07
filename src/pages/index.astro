@@ -1,216 +1,118 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { site, featured, earlier, services, steps, stats } from '../data/site';
+import { site, featured, earlier, services } from '../data/site';
 
 const posts = (await getCollection('musings', ({ data }) => !data.draft))
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 4);
-const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+const year = (d: Date) => d.getUTCFullYear();
 
 const bookHref = site.bookingUrl || '#hire';
 const formAction = site.formAction || undefined;
 ---
 <Base>
   <section class="wrap hero" id="top">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Taking on new projects</p>
-    <h1>Do more with one.</h1>
-    <p class="hero-sub">I build the custom tools and AI workflows that let a solo business run like a <span class="accent">team of five</span>.</p>
+    <h1>I build the boring software that gives you your evenings back.</h1>
+    <p class="hero-sub">You run the business alone, so you're also the receptionist and the bookkeeper, and you're still keeping a spreadsheet you swore was temporary. I'm Dee, a developer in Calgary. I build small custom tools and AI helpers that take that work off your plate.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href={bookHref}>Book a free 30-min call</a>
-      <a class="btn btn-ghost" href="#work">See my work <span aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href={bookHref}>Book a free call <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#work">See what I've built</a>
     </div>
-  </section>
-
-  <section class="wrap stats" aria-label="At a glance">
-    {stats.map((s) => (
-      <div class="stat">
-        <p class="stat-num">{s.value}</p>
-        <p class="stat-label">{s.label}</p>
-      </div>
-    ))}
   </section>
 
   <section class="section" id="services">
     <div class="wrap">
-      <header class="section-head">
-        <p class="label">Services</p>
-        <h2>More profit for every hour you work.</h2>
-        <p class="section-lede">I'm Dee Douglas, a developer and writer with 12+ years of shipping software. I find the busywork eating your week and replace it with tools you own.</p>
-      </header>
+      <h2 class="section-title">What I can take off your plate</h2>
       <div class="services">
-        {services.map((s, i) => (
+        {services.map((s) => (
           <article class="service">
-            <span class="service-num" aria-hidden="true">0{i + 1}</span>
-            <div>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
           </article>
         ))}
       </div>
-      <div class="process">
-        <p class="label">How it works</p>
-        <ol>
-          {steps.map((s, i) => (
-            <li>
-              <span class="step-num">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <p class="how">
+        <strong>How it works:</strong> we talk for 30 minutes, free. If I can help, you get a fixed price before I write a line of code. When it's done you get the tool, a short guide, and 30 days of me answering your questions.
+      </p>
     </div>
   </section>
 
   <section class="section" id="work">
     <div class="wrap">
-      <header class="section-head">
-        <p class="label">Work</p>
-        <h2>Things I've built and shipped.</h2>
-      </header>
-      <div class="projects">
-        {featured.map((p) => {
-          const Tag = p.url ? 'a' : 'div';
-          return (
-            <Tag class={`project${p.url ? ' is-link' : ''}`} href={p.url || undefined}>
-              <div class="project-art" aria-hidden="true">
-                {p.art === 'slip' && (
-                  <svg viewBox="0 0 320 180" fill="none">
-                    <rect x="92" y="16" width="136" height="152" rx="8" fill="#1f211c" stroke="#3a3c35" />
-                    <rect x="110" y="36" width="70" height="8" rx="4" fill="#5b5d55" />
-                    <rect x="110" y="54" width="100" height="5" rx="2.5" fill="#3a3c35" />
-                    <rect x="110" y="66" width="88" height="5" rx="2.5" fill="#3a3c35" />
-                    <rect x="110" y="78" width="96" height="5" rx="2.5" fill="#3a3c35" />
-                    <path d="M112 116c8-10 14 6 22-2s10-8 16 0" stroke="#c8f55a" stroke-width="2" stroke-linecap="round" />
-                    <path d="M112 146c6-6 12 4 18-2s12-6 20 0" stroke="#c8f55a" stroke-width="2" stroke-linecap="round" />
-                    <line x1="110" y1="124" x2="210" y2="124" stroke="#3a3c35" />
-                    <line x1="110" y1="154" x2="210" y2="154" stroke="#3a3c35" />
-                    <circle cx="200" cy="112" r="8" fill="#c8f55a" /><path d="M196 112l3 3 5-6" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" />
-                    <circle cx="200" cy="142" r="8" fill="#c8f55a" /><path d="M196 142l3 3 5-6" stroke="#0e0f0c" stroke-width="2" stroke-linecap="round" />
-                    <text x="28" y="116" fill="#8a8c82" font-family="JetBrains Mono, monospace" font-size="11">Parent 1</text>
-                    <text x="238" y="146" fill="#8a8c82" font-family="JetBrains Mono, monospace" font-size="11">Parent 2</text>
-                  </svg>
-                )}
-                {p.art === 'unlocked' && (
-                  <svg viewBox="0 0 320 180" fill="none">
-                    <g transform="translate(60 44)">
-                      <rect width="200" height="28" rx="6" fill="#1f211c" stroke="#3a3c35" />
-                      <rect width="150" height="28" rx="6" fill="#c8f55a" />
-                      <line x1="50" y1="0" x2="50" y2="28" stroke="#0e0f0c" stroke-width="2" />
-                      <line x1="100" y1="0" x2="100" y2="28" stroke="#0e0f0c" stroke-width="2" />
-                      <line x1="150" y1="0" x2="150" y2="28" stroke="#3a3c35" stroke-width="2" />
-                      <text x="0" y="78" fill="#ededE6" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="500">3/4</text>
-                      <text x="58" y="78" fill="#8a8c82" font-family="Space Grotesk, sans-serif" font-size="30">=</text>
-                      <text x="84" y="78" fill="#ededE6" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="500">0.75</text>
-                      <rect x="166" y="54" width="34" height="28" rx="5" fill="#1f211c" stroke="#c8f55a" />
-                      <path d="M174 54v-8a9 9 0 0 1 17-4" stroke="#c8f55a" stroke-width="2.5" stroke-linecap="round" />
-                      <circle cx="183" cy="68" r="3" fill="#c8f55a" />
-                    </g>
-                  </svg>
-                )}
-                {p.art === 'sideline' && (
-                  <svg viewBox="0 0 320 180" fill="none">
-                    <line x1="40" y1="110" x2="280" y2="110" stroke="#3a3c35" stroke-dasharray="4 4" />
-                    <g stroke="#ededE6" stroke-width="2.5">
-                      <circle cx="115" cy="124" r="8" /><circle cx="145" cy="124" r="8" /><circle cx="175" cy="124" r="8" /><circle cx="205" cy="124" r="8" />
-                      <circle cx="160" cy="152" r="8" />
-                    </g>
-                    <g stroke="#8a8c82" stroke-width="2.5" stroke-linecap="round">
-                      <path d="M120 84l10 10M130 84l-10 10" /><path d="M190 84l10 10M200 84l-10 10" /><path d="M155 56l10 10M165 56l-10 10" />
-                    </g>
-                    <g stroke="#ffc857" stroke-width="2.5" stroke-linecap="round" fill="none">
-                      <circle cx="72" cy="124" r="8" /><path d="M72 114V66q0-12 14-20l36-16" /><path d="M114 26l9 3-5 8" />
-                      <circle cx="248" cy="124" r="8" /><path d="M248 114V84q0-14-16-22l-22-8" /><path d="M216 48l-8 5 7 6" />
-                    </g>
-                  </svg>
-                )}
-              </div>
-              <div class="project-body">
-                <div class="project-meta">
-                  <h3>{p.name}</h3>
-                  <span class={`pill ${p.status === 'live' ? 'pill-live' : 'pill-wip'}`}>{p.status === 'live' ? 'Live' : 'In progress'}</span>
-                </div>
-                <p>{p.line}</p>
-              </div>
-            </Tag>
-          );
-        })}
+      <h2 class="section-title">Stuff I've built</h2>
+      <div class="project-rows">
+        {featured.map((p) => (
+          <article class="project-row">
+            <div class="project-head">
+              <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+              <span class={`status ${p.status === 'live' ? 'is-live' : 'is-wip'}`}>{p.status === 'live' ? 'Live' : 'In progress'}</span>
+            </div>
+            <p>{p.line}</p>
+            {p.shot && <img class="project-shot" src={p.shot} alt={`Screenshot of ${p.name}`} loading="lazy" />}
+          </article>
+        ))}
       </div>
-      <div class="earlier">
-        <p class="label">Earlier work</p>
-        <ul>
-          {earlier.map((e) => (
-            <li>
-              {e.url ? <a href={e.url}>{e.name}</a> : <strong>{e.name}</strong>}
-              <span>{e.line}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <h3 class="subhead">Before that</h3>
+      <ul class="earlier">
+        {earlier.map((e) => (
+          <li>
+            {e.url ? <a href={e.url}>{e.name}</a> : <strong>{e.name}</strong>}
+            <span>{e.line}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="section section-alt" id="writing">
     <div class="wrap">
-      <header class="section-head row">
-        <div>
-          <p class="label">Writing</p>
-          <h2>Musings on tech, work and the people in it.</h2>
-        </div>
-        <a class="text-link" href="/musings/">All posts <span aria-hidden="true">→</span></a>
-      </header>
-      <div class="posts">
-        {posts.map((p) => (
-          <a class="post-card" href={`/musings/${p.id}/`}>
-            <span class="post-meta">{p.data.tag} · {fmt(p.data.date)}</span>
-            <span class="post-title">{p.data.title}</span>
-            {p.data.description && <span class="post-desc">{p.data.description}</span>}
-            <span class="post-more" aria-hidden="true">Read →</span>
-          </a>
-        ))}
+      <div class="title-row">
+        <h2 class="section-title">I also write</h2>
+        <a class="text-link" href="/musings/">Everything I've written</a>
       </div>
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/musings/${p.id}/`}>
+              <span class="post-title">{p.data.title}</span>
+              {p.data.description && <span class="post-quote">“{p.data.description}”</span>}
+              <span class="post-year">{year(p.data.date)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <section class="section" id="about">
     <div class="wrap about">
-      <div class="portrait" aria-hidden="true">
-        <!-- To use a photo: add public/dee.jpg and replace this div's content with <img src="/dee.jpg" alt="" /> -->
-        <span class="monogram">DD</span>
-        <span class="portrait-tag">Calgary, AB</span>
-      </div>
+      <h2 class="section-title">About me</h2>
       <div class="about-text">
-        <p class="label">About</p>
-        <h2>Builder by trade, writer by training.</h2>
-        <p class="lead">I've spent 12+ years building software people use every day, from mobile apps in the app stores to the systems behind them. I've led dev teams and written the rules for how they use AI. Now I bring that to people running a business on their own.</p>
-        <p>I came to code sideways: journalism at SAIT and political science at Mount Royal, then web development at George Brown. I care as much about the words on a page as the code under it.</p>
-        <p>I build for my own life too. Permission Slip lets two parents in two homes sign the same form. Unlocked came from helping my daughter with math.</p>
+        <p class="lead">The first app I ever wrote was a Magic Eight Ball. I built it so my daughter could ask it for chocolate instead of asking me while the game was on. That's still roughly how I pick projects: something annoys me, and I build my way out of it.</p>
+        <p>I studied journalism at SAIT and political science at Mount Royal, then did web development at George Brown. I've spent 12+ years since building production web and mobile apps, leading dev teams, and writing the rules for how those teams use AI.</p>
+        <p>On my last big rebuild, pages that took 4.5 seconds to load came down to 1.9. That's my favorite kind of fix. Nobody notices it, and everybody's day gets a little better.</p>
       </div>
     </div>
   </section>
 
-  <section class="section cta-band" id="hire">
+  <section class="section" id="hire">
     <div class="wrap hire">
       <div class="hire-copy">
-        <p class="label">Contact</p>
-        <h2>Where is your business leaking time?</h2>
-        <p>Tell me what eats your week. I'll reply within two business days with a few ideas, even if we don't end up working together.</p>
-        <ul class="hire-links">
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.linkedin}>LinkedIn</a></li>
-          <li><a href={site.resume}>Résumé (PDF)</a></li>
-        </ul>
+        <h2 class="section-title">Tell me what's eating your week.</h2>
+        <p>I read every message and reply within two business days. If I'm not the right fit, I'll tell you that too.</p>
+        <p class="hire-links">
+          Or email <a href={`mailto:${site.email}`}>{site.email}</a>, find me on <a href={site.linkedin}>LinkedIn</a>, or grab my <a href={site.resume}>résumé</a>.
+        </p>
       </div>
       <form class="form" id="contact" action={formAction} method="post" data-email={site.email}>
         <div class="field">
           <label for="f-name">Name</label>
-          <input id="f-name" type="text" name="name" autocomplete="name" placeholder="Jordan Lee" required />
+          <input id="f-name" type="text" name="name" autocomplete="name" required />
         </div>
         <div class="field">
           <label for="f-email">Email</label>
-          <input id="f-email" type="email" name="email" autocomplete="email" placeholder="you@business.com" required />
+          <input id="f-email" type="email" name="email" autocomplete="email" required />
         </div>
         <div class="field">
           <label for="f-need">What do you need?</label>
@@ -223,17 +125,17 @@ const formAction = site.formAction || undefined;
           </select>
         </div>
         <div class="field">
-          <label for="f-biz">Your business</label>
-          <input id="f-biz" type="text" name="business" placeholder="e.g. bookkeeping, just me" />
+          <label for="f-biz">What's your business?</label>
+          <input id="f-biz" type="text" name="business" placeholder="Dog grooming, just me" />
         </div>
         <div class="field full">
           <label for="f-msg">What's eating your week?</label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="I spend Monday mornings copying orders into a spreadsheet..." required></textarea>
+          <textarea id="f-msg" name="message" rows="5" placeholder="Every Monday I copy orders from email into a spreadsheet..." required></textarea>
         </div>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-foot full">
-          <button class="btn btn-primary" type="submit">Send message</button>
-          <p class="form-note" role="status" aria-live="polite">No spam, no mailing list.</p>
+          <button class="btn btn-primary" type="submit">Send it</button>
+          <p class="form-note" role="status" aria-live="polite"></p>
         </div>
       </form>
     </div>
@@ -258,9 +160,9 @@ const formAction = site.formAction || undefined;
         const r = await fetch(action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error();
         form.reset();
-        if (note) note.textContent = "Thanks! I'll be in touch within two business days.";
+        if (note) note.textContent = "Got it. I'll get back to you within two business days.";
       } catch {
-        if (note) note.textContent = `Something went wrong. Email me at ${form.dataset.email} instead.`;
+        if (note) note.textContent = `That didn't send. Email me at ${form.dataset.email} instead.`;
       } finally {
         if (btn) btn.disabled = false;
       }
