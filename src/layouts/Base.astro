@@ -34,7 +34,6 @@ const home = Astro.url.pathname === '/' ? '' : '/';
       <div class="wrap">
         <a class="logo" href="/" aria-label="Dee Douglas, home">dee douglas<span class="accent">.</span></a>
         <nav aria-label="Main" class="nav">
-          <a href={`${home}#services`}>Services</a>
           <a href={`${home}#work`}>Work</a>
           <a href="/musings/">Writing</a>
           <a href={`${home}#about`}>About</a>
@@ -43,11 +42,9 @@ const home = Astro.url.pathname === '/' ? '' : '/';
         <details class="menu">
           <summary aria-label="Open menu"><span></span><span></span></summary>
           <div class="menu-panel">
-            <a href={`${home}#services`}>Services</a>
             <a href={`${home}#work`}>Work</a>
             <a href="/musings/">Writing</a>
             <a href={`${home}#about`}>About</a>
-            <a href={`${home}#hire`}>Contact</a>
           </div>
         </details>
       </div>
@@ -56,25 +53,10 @@ const home = Astro.url.pathname === '/' ? '' : '/';
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <a class="logo" href="/">dee douglas<span class="accent">.</span></a>
-          <p>Developer and writer in {site.location}. I build small software for people running a business on their own.</p>
-        </div>
-        <nav aria-label="Footer" class="footer-links">
-          <a href={`${home}#services`}>Services</a>
-          <a href={`${home}#work`}>Work</a>
-          <a href="/musings/">Writing</a>
-          <a href={`${home}#hire`}>Contact</a>
-        </nav>
-        <div class="footer-links">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.linkedin}>LinkedIn</a>
-        </div>
+      <div class="wrap footer-line">
+        <span>© {new Date().getFullYear()} Dee Douglas · {site.location}</span>
+        <span><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.linkedin}>LinkedIn</a></span>
       </div>
-      <div class="wrap footer-base">
-        <span>© {new Date().getFullYear()} Dee Douglas</span>
-              </div>
     </footer>
   </body>
 </html>

@@ -50,19 +50,15 @@ export const earlier = [
 
 export const services = [
   {
-    title: 'Tools built around how you already work',
-    body: 'Say you retype every new client into your calendar, then again into your invoicing app. I can make that one form that does both.',
+    title: 'Custom tools',
+    body: "If you type every new client into your calendar and again into your invoicing app, I'll make that one form.",
   },
   {
-    title: 'AI that drafts, you decide',
-    body: 'An assistant that writes the first pass of your replies and proposals in your voice. You still hit send. I set the rules so it never promises a client something you would not.',
-  },
-  {
-    title: 'Fewer subscriptions',
-    body: 'If you pay for five apps that each do a fifth of the job, I will either get them talking to each other or replace them with one thing you own outright.',
+    title: 'AI helpers',
+    body: 'An assistant that drafts your replies and proposals in your voice. You still hit send.',
   },
   {
     title: 'Writing',
-    body: 'I studied journalism before I learned to code. I will write your website or your how-to guides so they sound like you on a good day.',
+    body: "Website copy and how-to guides that sound like you on a good day.",
   },
 ];
