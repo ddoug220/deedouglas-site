@@ -9,6 +9,7 @@ export const site = {
   // Left empty, the form opens the visitor's email app instead.
   formAction: '',
   bookingUrl: '', // e.g. a Cal.com or Calendly link for the free call
+  firstJobPrice: '$750 CAD', // starting price for automating one task
 };
 
 export type Project = {
