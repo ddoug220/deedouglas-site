@@ -2,7 +2,8 @@
 export const site = {
   name: 'Dee Douglas',
   location: 'Calgary, AB',
-  email: 'hello@deedouglas.com', // TODO: confirm the address you want public
+  // Stopgap until hello@deedouglas.com is set up; swap it back here.
+  email: 'danielmdouglas@gmail.com',
   linkedin: 'https://www.linkedin.com/in/daniel-douglas-b8018448',
   resume: '/resume.pdf',
   // Paste a form endpoint (Formspree, Web3Forms, Basin...) to receive messages.
