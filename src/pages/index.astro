@@ -43,7 +43,16 @@ const formAction = site.formAction || undefined;
               {p.status !== 'live' && <span class="status">In progress</span>}
             </div>
             <p>{p.line}</p>
-            {p.shot && <img class="project-shot" src={p.shot} alt={`Screenshot of ${p.name}`} loading="lazy" />}
+            {p.shot && (
+              <figure class="project-shot">
+                {p.url ? (
+                  <a href={p.url}><img src={p.shot} alt={`Screenshot of ${p.name}`} width="1200" height="759" loading="lazy" /></a>
+                ) : (
+                  <img src={p.shot} alt={`Screenshot of ${p.name}`} width="1200" height="759" loading="lazy" />
+                )}
+                {p.caption && <figcaption>{p.caption}</figcaption>}
+              </figure>
+            )}
           </article>
         ))}
       </div>

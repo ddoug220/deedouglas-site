@@ -19,6 +19,7 @@ export type Project = {
   line: string;
   url?: string;
   shot?: string;
+  caption?: string;
 };
 
 export const featured: Project[] = [
@@ -33,8 +34,9 @@ export const featured: Project[] = [
     name: 'Unlocked',
     status: 'live',
     line: "A math tool I built for my kid because sometimes even I couldn't complete the worksheet she brought home.",
-    url: '', // TODO: link
-    shot: '', // TODO: screenshot at public/work/unlocked.png
+    url: 'https://unlocked.deedouglas.com',
+    shot: '/work/unlocked.jpg',
+    caption: 'Furnish your first apartment on $500 of game money, and solve a math problem before each piece arrives.',
   },
   {
     name: 'Sideline',
