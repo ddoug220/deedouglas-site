@@ -13,7 +13,7 @@ const formAction = site.formAction || undefined;
 <Base>
   <section class="wrap hero" id="top">
     <h1>Let me automate your most repetitive, mind numbing business tasks.</h1>
-    <p class="hero-sub">I make AI solutions that take your core workflows out of a single brain and turn them into testable, repeatable agents.</p>
+    <p class="hero-sub">Tell me the job you keep doing by hand. I'll build something that does it, and you check its work before anything goes out.</p>
     <a class="btn btn-primary" href={bookHref}>Book a free call <span aria-hidden="true">→</span></a>
   </section>
 
@@ -42,7 +42,7 @@ const formAction = site.formAction || undefined;
               <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
               {p.status !== 'live' && <span class="status">In progress</span>}
             </div>
-            <p>{p.line}</p>
+            <p>{p.line}{p.url && p.linkText && <> <a href={p.url}>{p.linkText}</a></>}</p>
             {p.shot && (
               <figure class="project-shot">
                 {p.url ? (
