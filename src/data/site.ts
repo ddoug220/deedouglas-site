@@ -5,6 +5,7 @@ export const site = {
   // Stopgap until hello@deedouglas.com is set up; swap it back here.
   email: 'danielmdouglas@gmail.com',
   linkedin: 'https://www.linkedin.com/in/daniel-douglas-b8018448',
+  github: 'https://github.com/ddoug220',
   resume: '/resume.pdf',
   // Paste a form endpoint (Formspree, Web3Forms, Basin...) to receive messages.
   // Left empty, the form opens the visitor's email app instead.
@@ -18,6 +19,7 @@ export type Project = {
   status: 'live' | 'in progress';
   line: string;
   url?: string;
+  linkText?: string; // shown after the line, for projects with no screenshot to tap
   shot?: string;
   caption?: string;
 };
@@ -26,7 +28,7 @@ export const featured: Project[] = [
   {
     name: 'Permission Slip',
     status: 'live',
-    line: "Both parents e-sign their kid's forms, from their own devices. No more permission slips gathering mold at the bottom of the backpack.",
+    line: "Forward the school's email and the form is waiting in the app. Everyone signs from their own phone, and it nags whoever hasn't. When the last person does, everyone gets the finished PDF. I built it for my family. Your contracts and waivers have the same problem.",
     url: '', // TODO: link
     shot: '', // TODO: screenshot at public/work/permission-slip.png
   },
@@ -37,6 +39,13 @@ export const featured: Project[] = [
     url: 'https://unlocked.deedouglas.com',
     shot: '/work/unlocked.jpg',
     caption: 'Furnish your first apartment on $500 of game money, and solve a math problem before each piece arrives.',
+  },
+  {
+    name: 'Drive IQ',
+    status: 'live',
+    line: 'A watch-party game. Scan a code, guess how the drive ends, gloat. Everybody has to be in before the next snap, so it had to be fast to join.',
+    url: 'https://drive-iq-lac.vercel.app/',
+    linkText: 'Play it',
   },
   {
     name: 'Sideline',
